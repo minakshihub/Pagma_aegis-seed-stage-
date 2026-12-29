@@ -1,6 +1,6 @@
-# Aegis Core Architecture
+# Pagma-Aegis Core Architecture
 
-Relying on standard SQLite databases and Python event loops to route and save agent instructions causes massive computational bottlenecks. Aegis solves this by physically separating the instruction routing from the state storage using a low-level C++ proxy.
+Relying on standard SQLite databases and Python event loops to route and save agent instructions causes massive computational bottlenecks. Pagma-Aegis solves this by physically separating the instruction routing from the state storage using a low-level C++ proxy.
 
 The architecture is divided into two distinct components: the **Instruction Router** (execution control) and the **VFS State Ledger** (durability).
 
@@ -12,6 +12,6 @@ This layer sits between the network/LLM output and the Python application layer.
 
 ## 2. The VFS State Ledger (The Checkpoint Vault)
 Once the Instruction Router validates and approves an instruction, it must be saved durably without blocking the execution thread. 
-* **Bypassing SQLite:** Instead of traditional databases, Aegis writes approved states to a custom Virtual File System (VFS).
+* **Bypassing SQLite:** Instead of traditional databases, Pagma-Aegis writes approved states to a custom Virtual File System (VFS).
 * **Physical Sector Packing:** Active states undergo aggressive data compression and are packed directly into physical storage sectors. 
 * **Crash Consistency:** By bypassing standard OS file system overhead, we guarantee that if the container crashes, the last valid agent state approved by the Router is physically durable on disk.
